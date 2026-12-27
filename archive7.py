@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-SOURCE = "https://iptv-epg.org/files/epg-gb.xml"
+SOURCE = "https://iptv-epg.org/files/epg-uk.xml"
 OUTPUT = Path("epg7.xml")
 
 
