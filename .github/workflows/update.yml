@@ -44,4 +44,5 @@ jobs:
           git rm --cached -f epg.xml || true
           git add epg.xml.gz
           git diff --cached --quiet || git commit -m "Update historical EPG"
+          git pull --rebase origin main
           git push
