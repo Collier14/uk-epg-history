@@ -13,8 +13,39 @@ def fetch_xml(url):
         url,
         headers={"User-Agent": "Mozilla/5.0"}
     )
+
     with urllib.request.urlopen(req, timeout=120) as response:
-        return ET.parse(response).getroot()
+        data = response.read()
+
+    try:
+        root = ET.fromstring(data)
+
+    except ET.ParseError as exc:
+        if "junk after document element" not in str(exc):
+            raise
+
+        closing_tag = b"</tv>"
+        end = data.find(closing_tag)
+
+        if end < 0:
+            raise
+
+        end += len(closing_tag)
+
+        root = ET.fromstring(data[:end])
+
+        if root.tag != "tv":
+            raise ValueError("Invalid XMLTV document")
+
+        print("WARNING: Extra data after XMLTV document ignored")
+
+    if root.tag != "tv":
+        raise ValueError("Invalid XMLTV root element")
+
+    if not root.findall("channel"):
+        raise ValueError("XMLTV contains no channels")
+
+    return root
 
 
 def parse_time(value):
